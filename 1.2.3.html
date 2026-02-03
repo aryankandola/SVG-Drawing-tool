@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SVG Drawing Tool</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+  }
+
+  .container {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 80vw;
+    max-width: 900px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background: #1e40af;
+  }
+
+  svg {
+    width: 100%;
+    height: 50vh;
+    border: 2px dashed #d1d5db;
+    border-radius: 15px;
+    margin-top: 20px;
+    background: #fff;
+  }
+
+  .count {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 20px;
+    color: #374151;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <button onclick="undo()">Undo</button>
+
+  <svg id="canvas"></svg>
+
+  <div class="count">
+    Circles drawn: <span id="counter">0</span>
+  </div>
+</div>
+
+<script>
+  const svg = document.getElementById("canvas");
+  const counter = document.getElementById("counter");
+  let circles = [];
+
+  svg.addEventListener("click", function (event) {
+    const rect = svg.getBoundingClientRect();
+
+    const cx = event.clientX - rect.left;
+    const cy = event.clientY - rect.top;
+
+    const circle = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "circle"
+    );
+
+    circle.setAttribute("cx", cx);
+    circle.setAttribute("cy", cy);
+    circle.setAttribute("r", 8);
+    circle.setAttribute("fill", "#2563eb");
+
+    svg.appendChild(circle);
+    circles.push(circle);
+
+    counter.textContent = circles.length;
+  });
+
+  function undo() {
+    if (circles.length > 0) {
+      const last = circles.pop();
+      svg.removeChild(last);
+      counter.textContent = circles.length;
+    }
+  }
+</script>
+
+</body>
+</html>
